@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 Training Plan</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header span {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    main {
+      padding: 14px 16px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card h3 {
+      margin: 12px 0 6px 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    p, li {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      margin: 0 0 6px 0;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 6px 0 0 0;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(42, 47, 61, 0.6);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .check-item.done .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .item-title { font-weight: 600; font-size: 14px; display: block; }
+    .item-sub { font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .btn {
+      background: var(--accent);
+      color: #090d16;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #12151c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .timer-display {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 17, 21, 0.97);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 12px 4px;
+      z-index: 30;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    nav button.active { color: var(--accent); }
+    nav svg { width: 20px; height: 20px; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #232836;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 12px 16px 4px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2027 Training Plan</h1>
+    <span>June Target</span>
+  </header>
+
+  <main>
+    <!-- TAB 1: DAILY WARMUP -->
+    <section id="tab-warmup" class="tab-content active">
+      <div class="card">
+        <h2>8-Minute Daily Warm-Up <span class="badge">Before Runs & Gym</span></h2>
+        <div class="timer-box">
+          <div>
+            <div class="muted">Warm-Up Timer</div>
+            <div class="timer-display" id="timerDisplay">08:00</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="timerToggle" onclick="toggleTimer()">Start</button>
+            <button class="btn-outline" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+        <h3>Part 1: GOATA-Inspired Foot & Hip Flow (4-5 min)</h3>
+        <label class="check-item">
+          <input type="checkbox" data-key="wu1" />
+          <div>
+            <span class="item-title">Hands & Knees Toe-Tucked Rocking (90 sec)</span>
+            <span class="item-sub">Keep inside ankle bones lifted slightly; rock hips back and forth smoothly.</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="wu2" />
+          <div>
+            <span class="item-title">Barefoot Staggered "Bow" Hip Shifts (2 min)</span>
+            <span class="item-sub">Shift weight from back hip into front hip while rotating opposite shoulder forward.</span>
+          </div>
+        </label>
+
+        <h3>Part 2: Hip Mobility Stretches (3-4 min)</h3>
+        <label class="check-item">
+          <input type="checkbox" data-key="wu3" />
+          <div>
+            <span class="item-title">90/90 Hip Switches (8-10 slow reps)</span>
+            <span class="item-sub">Sit on floor, knees at 90 deg, rotate knees smoothly side to side.</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="wu4" />
+          <div>
+            <span class="item-title">Half-Kneeling Hip Flexor Stretch (30 sec/side)</span>
+            <span class="item-sub">Tuck pelvis slightly forward and reach same-side arm up.</span>
+          </div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-key="wu5" />
+          <div>
+            <span class="item-title">Deep Squat Pry Hold (30-45 sec)</span>
+            <span class="item-sub">Drop into deep squat, gently press knees outward with elbows.</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 2: HOLIDAY 2 WEEKS -->
+    <section id="tab-holiday" class="tab-content">
+      <div class="card">
+        <h2>2-Week Holiday Ease-In <span class="badge">Dec 21 - Jan 3</span></h2>
+        <p class="muted">Wake your legs, wrists, and lungs up gently before January starts. Tap to check off each day.</p>
+        <label class="check-item"><input type="checkbox" data-key="hol_mon" /><div><span class="item-title">Monday — Easy Base Run</span><span class="item-sub">Week 1: Easy 2 km jog | Week 2: Easy 2.5 km jog.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="hol_tue" /><div><span class="item-title">Tuesday — Full Body A (Practice Form)</span><span class="item-sub">Moderate weights on Hevy Friday template; focus on smooth setup.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="hol_wed" /><div><span class="item-title">Wednesday — Relaxed Swim</span><span class="item-sub">30-45 min practicing breathing rhythm and 15-25m laps.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="hol_thu" /><div><span class="item-title">Thursday — Rest & Mobility</span><span class="item-sub">8-minute warm-up flow only if stiff.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="hol_fri" /><div><span class="item-title">Friday — Track Speed</span><span class="item-sub">1 km warm-up -> Wk 1: 4x200m | Wk 2: 6x200m brisk strides (200m walk rest).</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="hol_sat" /><div><span class="item-title">Saturday — Full Body B (Practice Form)</span><span class="item-sub">Moderate weights on Hevy Sunday template + cable woodchoppers.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="hol_sun" /><div><span class="item-title">Sunday — Benchmark / Endurance Run</span><span class="item-sub">Week 1: 12-Minute Benchmark Run (log distance) | Week 2: Steady 3 km run.</span></div></label>
+      </div>
+    </section>
+
+    <!-- TAB 3: REGULAR WEEKLY -->
+    <section id="tab-weekly" class="tab-content">
+      <div class="card">
+        <h2>Regular Weekly Schedule <span class="badge">Starts Jan 4</span></h2>
+        <p class="muted">Gym & pool fit in your Fri-Sun window. If you miss a day, never double up—just move to the next day.</p>
+        <label class="check-item"><input type="checkbox" data-key="wk_mon" /><div><span class="item-title">Monday — Easy Run</span><span class="item-sub">25-30 min slow conversational jog (~3-3.5 km).</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="wk_tue" /><div><span class="item-title">Tuesday — Rest</span><span class="item-sub">Optional 8-min warm-up mobility flow.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="wk_wed" /><div><span class="item-title">Wednesday — Easy Run</span><span class="item-sub">25-30 min slow conversational jog (~3-3.5 km).</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="wk_thu" /><div><span class="item-title">Thursday — Rest</span><span class="item-sub">Optional 8-min warm-up mobility flow.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="wk_fri" /><div><span class="item-title">Friday — Gym: Full Body A + Grip</span><span class="item-sub">2 hard straight sets to failure per exercise (~45-60 min).</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="wk_sat" /><div><span class="item-title">Saturday — Track Speed + Swim</span><span class="item-sub">Track: 6x400m fast laps (90s walk rest) | Pool: 30-min relaxed swim.</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="wk_sun" /><div><span class="item-title">Sunday — Gym: Full Body B + Power & Grip</span><span class="item-sub">2 hard straight sets to failure per exercise (~45-60 min).</span></div></label>
+      </div>
+    </section>
+
+    <!-- TAB 4: HEVY GYM WORKOUTS -->
+    <section id="tab-gym" class="tab-content">
+      <div class="card">
+        <h2>Friday: Full Body A + Grip <span class="badge">2 Sets Each</span></h2>
+        <p class="muted">Rest 2-3 min between sets. Bump weight in Hevy once you hit top reps on both sets.</p>
+        <label class="check-item"><input type="checkbox" data-key="fa1" /><div><span class="item-title">Machine Chest Press</span><span class="item-sub">2 sets x 6-8 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fa2" /><div><span class="item-title">Pull-Ups or Lat Pulldown</span><span class="item-sub">2 sets x 6-10 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fa3" /><div><span class="item-title">Leg Extension</span><span class="item-sub">2 sets x 8-10 reps (keeps legs fresh for Saturday track)</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fa4" /><div><span class="item-title">Seated Leg Curl</span><span class="item-sub">2 sets x 8-10 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fa5" /><div><span class="item-title">Machine Lateral Raises</span><span class="item-sub">2 sets x 10-12 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fa6" /><div><span class="item-title">Cable Tricep Pushdowns</span><span class="item-sub">2 sets x 8-10 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fa7" /><div><span class="item-title">Overhand Wrist Curls + Dead Hangs</span><span class="item-sub">2 sets x 12-15 reps / 2 sets x max hold time</span></div></label>
+      </div>
+
+      <div class="card">
+        <h2>Sunday: Full Body B + Power & Grip <span class="badge">2 Sets Each</span></h2>
+        <p class="muted">Excluded: RDLs, Leg Press, Farmer Carries, Kickbacks.</p>
+        <label class="check-item"><input type="checkbox" data-key="fb1" /><div><span class="item-title">Pec Deck Fly</span><span class="item-sub">2 sets x 8-10 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb2" /><div><span class="item-title">Wide-Grip Chest-Supported Row</span><span class="item-sub">2 sets x 6-8 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb3" /><div><span class="item-title">Leg Extension</span><span class="item-sub">2 sets x 8-10 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb4" /><div><span class="item-title">Hip Thrust Machine</span><span class="item-sub">2 sets x 8-10 reps (explosive hip snap)</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb5" /><div><span class="item-title">Standing Calf Raises</span><span class="item-sub">2 sets x 10-12 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb6" /><div><span class="item-title">Preacher Curl or Cable Bicep Curl</span><span class="item-sub">2 sets x 8-10 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb7" /><div><span class="item-title">Standing Cable Woodchoppers</span><span class="item-sub">2 sets x 8-10 explosive reps/side (exhale sharp "tss!" on twist)</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb8" /><div><span class="item-title">Hip Abduction Machine</span><span class="item-sub">2 sets x 10-12 reps</span></div></label>
+        <label class="check-item"><input type="checkbox" data-key="fb9" /><div><span class="item-title">Palms-Up Wrist Curls + Reverse Curls</span><span class="item-sub">2 sets x 12-15 reps / 2 sets x 10-12 reps</span></div></label>
+      </div>
+    </section>
+
+    <!-- TAB 5: ROADMAP & GOALS -->
+    <section id="tab-roadmap" class="tab-content">
+      <div class="card">
+        <h2>June 2027 Targets</h2>
+        <ul>
+          <li><strong>12-Minute Run:</strong> 3,400 meters (up from ~2,150m baseline; ~1:25 per 400m lap).</li>
+          <li><strong>Grip & Wrists:</strong> Stronger forearm density and wrist stiffness at impact.</li>
+          <li><strong>Harder Punch:</strong> Ground-up hip rotation, oblique whip, and instant breath bracing.</li>
+          <li><strong>Swimming:</strong> Relaxed breathing rhythm and continuous laps.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Monthly Level-Up Phases</h2>
+        <ul>
+          <li><strong>Level 1 (January — Habit & Base):</strong> Easy 3-3.5 km runs + 6x400m track laps. Lock in Hevy weights and 50m continuous swim.</li>
+          <li><strong>Level 2 (Feb - Mar — Strength & Pace):</strong> Easy 4 km runs + faster 400m laps (1:25-1:30) or 3x800m reps. Progress weights in Hevy; swim 100-200m continuously.</li>
+          <li><strong>Level 3 (Apr - May — Speed Endurance):</strong> Easy 4-5 km runs + 4x1,000m at 3:30-3:40/km. Keep lifts heavy and crisp; swim 4x100m intervals.</li>
+          <li><strong>Level 4 (June — Peak & Test):</strong> Cut running distance and gym sets in half during final 7-10 days to taper fatigue, then run your 3,400m test!</li>
+        </ul>
+      </div>
+
+      <div style="text-align:center; margin-top: 12px;">
+        <button class="btn-outline" onclick="clearAllChecks()">Reset All Checkboxes</button>
+      </div>
+    </section>
+
+    <footer>
+      This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+    </footer>
+  </main>
+
+  <nav>
+    <button class="active" onclick="switchTab('warmup', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Warm-Up
+    </button>
+    <button onclick="switchTab('holiday', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Holiday
+    </button>
+    <button onclick="switchTab('weekly', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Weekly
+    </button>
+    <button onclick="switchTab('gym', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M7 5v14"/><path d="M17 5v14"/></svg>
+      Gym
+    </button>
+    <button onclick="switchTab('roadmap', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Roadmap
+    </button>
+  </nav>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Persistent checkboxes
+    const boxes = document.querySelectorAll('input[type="checkbox"]');
+    boxes.forEach(box => {
+      const key = 'tp2027_' + box.dataset.key;
+      if (localStorage.getItem(key) === '1') {
+        box.checked = true;
+        box.closest('.check-item').classList.add('done');
+      }
+      box.addEventListener('change', () => {
+        localStorage.setItem(key, box.checked ? '1' : '0');
+        box.closest('.check-item').classList.toggle('done', box.checked);
+      });
+    });
+
+    function clearAllChecks() {
+      boxes.forEach(box => {
+        box.checked = false;
+        box.closest('.check-item').classList.remove('done');
+        localStorage.removeItem('tp2027_' + box.dataset.key);
+      });
+    }
+
+    // 8-minute timer
+    let secondsLeft = 480;
+    let timerInterval = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = m + ':' + s;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Start';
+      } else {
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Done';
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      secondsLeft = 480;
+      updateTimerUI();
+      document.getElementById('timerToggle').textContent = 'Start';
+    }
+  </script>
+</body>
+</html>
